@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SCSS Moderno · Guia Completo com Exemplos Práticos | Alisson Aguiar</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <div class="logo">✨ SCSS·MASTER</div>
+                <div class="nav-links">
+                    <a href="#iniciante">🎯 Iniciante</a>
+                    <a href="#intermediario">⚙️ Intermediário</a>
+                    <a href="#avancado">🚀 Avançado</a>
+                    <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="hero">
+                <h1>SCSS: pré-processador <br> CSS mais poderoso do mercado</h1>
+                <p>Domine com exemplos práticos e interativos</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">30+</div>
+                        <div class="stat-label">Exemplos Práticos</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Funcionalidades</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Interativo</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== MÓDULO INICIANTE ==================== -->
+            <h2 class="section-title" id="iniciante">🎯 Módulo Iniciante: Fundamentos Essenciais</h2>
+            <div class="section-subtitle">Aprenda as bases do SCSS que todo desenvolvedor precisa dominar</div>
+            <div class="grid-cards">
+                <!-- Exemplo 1: Variáveis -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="badge">Iniciante · Exemplo 1</div>
+                    <h3>Variáveis & Maps</h3>
+                    <div class="card-desc">Armazene valores reutilizáveis como cores, fontes e espaçamentos</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// Variáveis simples
+$primary-color: #7c3aed;
+$secondary-color: #0ea5e9;
+$spacing-unit: 8px;
+$font-family: 'Inter', sans-serif;
+
+// Maps (objetos)
+$breakpoints: (
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px
+);
+
+$theme-colors: (
+  'primary': #7c3aed,
+  'success': #10b981,
+  'danger': #ef4444,
+  'warning': #f59e0b
+);</pre>
+                    </div>
+                    <div id="colorPreview" style="display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;">
+                    </div>
+                </div>
+
+                <!-- Exemplo 2: Nesting -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-indent"></i></div>
+                    <div class="badge">Iniciante · Exemplo 2</div>
+                    <h3>Nesting (Aninhamento)</h3>
+                    <div class="card-desc">Organização hierárquica que espelha a estrutura HTML</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// CSS tradicional vs SCSS aninhado
+.nav {
+  background: #fff;
+  padding: $spacing-unit * 2;
+  
+  &__list {
+    display: flex;
+    gap: $spacing-unit * 2;
+  }
+  
+  &__item {
+    list-style: none;
+    
+    &--active {
+      color: $primary-color;
+    }
+  }
+  
+  &__link {
+    text-decoration: none;
+    
+    &:hover {
+      color: $primary-color;
+    }
+    
+    &::before {
+      content: '→';
+      margin-right: 4px;
+    }
+  }
+}</pre>
+                    </div>
+                    <button class="demo-btn" id="nestingDemoBtn">Visualizar Estrutura</button>
+                    <div id="nestingDemo" class="terminal" style="margin-top:0.5rem;"></div>
+                </div>
+
+                <!-- Exemplo 3: Interpolação -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                    <div class="badge">Iniciante · Exemplo 3</div>
+                    <h3>Interpolação (#{$var})</h3>
+                    <div class="card-desc">Use variáveis dentro de seletores e nomes de propriedades</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// Interpolação em seletores
+$theme: 'dark';
+$component: 'button';
+
+.#{$theme}-mode {
+  background: #0f172a;
+  
+  .#{$component} {
+    background: #7c3aed;
+  }
+}
+
+// Interpolação em propriedades
+$direction: 'left';
+$size: 4;
+
+.element {
+  margin-#{$direction}: 20px;
+  width: calc(#{$size} / 12 * 100%);
+}
+
+// Geração dinâmica de classes
+@for $i from 1 through 6 {
+  .text-#{$i} {
+    font-size: #{12 + $i}px;
+  }
+}</pre>
+                    </div>
+                    <button class="demo-btn" id="interpolationDemoBtn">Gerar Classes</button>
+                    <div id="interpolationDemo"
+                        style="display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;"></div>
+                </div>
+
+                <!-- Exemplo 4: Operadores -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-calculator"></i></div>
+                    <div class="badge">Iniciante · Exemplo 4</div>
+                    <h3>Operadores Matemáticos</h3>
+                    <div class="card-desc">Faça cálculos diretamente no CSS</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// Operações matemáticas
+$base-size: 16px;
+$spacing: 8px;
+
+.container {
+  width: 100% - 20px;
+  padding: $spacing * 2;
+  margin: ($spacing * 3) / 2;
+  font-size: $base-size + 4px;
+}
+
+// Cálculos responsivos
+$columns: 12;
+$gap: 20px;
+
+.col-6 {
+  width: calc((6 / $columns) * 100% - #{$gap});
+}</pre>
+                    </div>
+                    <button class="demo-btn" id="calcDemoBtn">Calcular Grid 6 colunas</button>
+                    <div id="calcDemo"
+                        style="margin-top:0.5rem; padding:1rem; background:var(--primary); border-radius:8px; text-align:center; color:white;">
+                    </div>
+                </div>
+
+                <!-- Exemplo 5: Comentários -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-comment"></i></div>
+                    <div class="badge">Iniciante · Exemplo 5</div>
+                    <h3>Comentários</h3>
+                    <div class="card-desc">Documente seu código de forma profissional</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// Comentário de linha (não aparece no CSS compilado)
+
+/* Comentário de bloco (aparece no CSS) */
+
+/// Comentário de documentação (SassDoc)
+/// @param {Color} $color - Cor de fundo
+/// @return {Color} Cor com contraste
+@function contrast($color) {
+  // Cálculo do brilho
+  $brightness: (red($color)*0.299 + green($color)*0.587 + blue($color)*0.114)/255;
+  @return if($brightness > 0.5, #000, #fff);
+}</pre>
+                    </div>
+                </div>
+
+                <!-- Exemplo 6: @import vs @use -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-cube"></i></div>
+                    <div class="badge">Iniciante · Exemplo 6</div>
+                    <h3>@import (Legado) vs @use (Moderno)</h3>
+                    <div class="card-desc">Entenda a diferença e por que @use é recomendado</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// ❌ Antigo (depreciado)
+@import 'variables';
+@import 'mixins';
+
+// ✅ Moderno (recomendado)
+@use 'variables' as vars;
+@use 'mixins';
+
+.element {
+  color: vars.$primary;
+  @include mixins.responsive('mobile') {
+    padding: 10px;
+  }
+}
+
+// @forward para compartilhar módulos
+@forward 'variables';
+@forward 'mixins';</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== MÓDULO INTERMEDIÁRIO ==================== -->
+            <h2 class="section-title" id="intermediario">⚙️ Módulo Intermediário: Mixins, Loops & Funções</h2>
+            <div class="section-subtitle">Leve seu SCSS para o próximo nível com código dinâmico e reutilizável</div>
+            <div class="grid-cards">
+                <!-- Mixins Avançados -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-cogs"></i></div>
+                    <div class="badge">Intermediário · Exemplo 1</div>
+                    <h3>Mixins com Parâmetros</h3>
+                    <div class="card-desc">Crie blocos reutilizáveis de CSS com argumentos</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// Mixin responsivo
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'mobile' {
+    @media (max-width: 768px) { @content; }
+  } @else if $breakpoint == 'tablet' {
+    @media (min-width: 769px) and (max-width: 1024px) { @content; }
+  } @else if $breakpoint == 'desktop' {
+    @media (min-width: 1025px) { @content; }
+  }
+}
+
+// Mixin de botão
+@mixin button($bg, $color: white, $padding: 12px 24px) {
+  background: $bg;
+  color: $color;
+  padding: $padding;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  
+  &:hover {
+    background: darken($bg, 10%);
+    transform: translateY(-2px);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}</pre>
+                    </div>
+                    <button class="demo-btn" id="mixinButtonDemo">Aplicar Mixin</button>
+                    <div id="mixinDemoBox" style="margin-top:0.5rem;"></div>
+                </div>
+
+                <!-- Loops -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-repeat"></i></div>
+                    <div class="badge">Intermediário · Exemplo 2</div>
+                    <h3>Loops (@for, @each, @while)</h3>
+                    <div class="card-desc">Gere CSS em massa com loops inteligentes</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// @for - Grid system
+@for $i from 1 through 12 {
+  .col-#{$i} {
+    width: calc(($i / 12) * 100%);
+  }
+}
+
+// @each - Cores utilitárias
+$colors: (
+  'primary': #7c3aed,
+  'success': #10b981,
+  'danger': #ef4444,
+  'warning': #f59e0b
+);
+
+@each $name, $code in $colors {
+  .bg-#{$name} { background: $code; }
+  .text-#{$name} { color: $code; }
+}
+
+// @while - Geração condicional
+$i: 1;
+@while $i <= 6 {
+  .h-#{$i} { font-size: #{24 - ($i - 1) * 2}px; }
+  $i: $i + 1;
+}</pre>
+                    </div>
+                    <div id="loopGridDemo" class="demo-grid"></div>
+                    <button class="demo-btn" id="loopColorsBtn">Gerar Cores Utilitárias</button>
+                    <div id="loopColorsDemo" style="display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;">
+                    </div>
+                </div>
+
+                <!-- Funções Customizadas -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="badge">Intermediário · Exemplo 3</div>
+                    <h3>Funções Customizadas</h3>
+                    <div class="card-desc">Crie funções para cálculos complexos</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// Converter px para rem
+@function rem($px, $base: 16px) {
+  @return ($px / $base) * 1rem;
+}
+
+// Calcular contraste de cor
+@function contrast($color) {
+  $brightness: (red($color)*0.299 + green($color)*0.587 + blue($color)*0.114)/255;
+  @return if($brightness > 0.5, #000, #fff);
+}
+
+// Escala tipográfica fluida
+@function fluid-type($min-vw, $max-vw, $min-fs, $max-fs) {
+  $slope: ($max-fs - $min-fs) / ($max-vw - $min-vw);
+  $base: $min-fs - $slope * $min-vw;
+  @return clamp(#{$min-fs}px, #{$base}px + #{$slope * 100}vw, #{$max-fs}px);
+}</pre>
+                    </div>
+                    <button class="demo-btn" id="functionDemoBtn">Testar Funções</button>
+                    <div id="functionDemoBox"
+                        style="margin-top:0.5rem; padding:1rem; background:#7c3aed; border-radius:8px; text-align:center;">
+                        Clique para testar contraste</div>
+                </div>
+
+                <!-- Conditional Statements -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-code"></i></div>
+                    <div class="badge">Intermediário · Exemplo 4</div>
+                    <h3>Condicionais (@if, @else)</h3>
+                    <div class="card-desc">Crie estilos dinâmicos baseados em condições</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// Mixin com condicionais
+@mixin theme-variant($theme) {
+  @if $theme == 'light' {
+    background: #fff;
+    color: #0f172a;
+  } @else if $theme == 'dark' {
+    background: #0f172a;
+    color: #fff;
+  } @else {
+    background: #7c3aed;
+    color: #fff;
+  }
+}
+
+// Função com condicional
+@function get-spacing($size) {
+  @if $size == 'sm' {
+    @return 8px;
+  } @else if $size == 'md' {
+    @return 16px;
+  } @else if $size == 'lg' {
+    @return 24px;
+  } @else {
+    @return 12px;
+  }
+}</pre>
+                    </div>
+                    <button class="demo-btn" id="conditionalDemoBtn">Alternar Tema</button>
+                    <div id="conditionalDemoBox"
+                        style="margin-top:0.5rem; padding:1rem; border-radius:8px; text-align:center;">Tema Light</div>
+                </div>
+
+                <!-- Content Directives -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-puzzle-piece"></i></div>
+                    <div class="badge">Intermediário · Exemplo 5</div>
+                    <h3>@content Directive</h3>
+                    <div class="card-desc">Passe blocos de CSS para dentro de mixins</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// Mixin com @content
+@mixin hover-effect {
+  transition: all 0.3s;
+  
+  &:hover {
+    @content;
+  }
+}
+
+@mixin responsive($breakpoint) {
+  @media (min-width: map-get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+// Uso
+.button {
+  @include hover-effect {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  
+  @include responsive('md') {
+    padding: 16px 24px;
+  }
+}</pre>
+                    </div>
+                    <button class="demo-btn" id="contentDemoBtn">Testar @content</button>
+                    <div id="contentDemoBox"
+                        style="margin-top:0.5rem; padding:0.5rem; background:var(--primary); border-radius:8px; text-align:center; color:white; transition:all 0.3s;">
+                        Passe o mouse aqui</div>
+                </div>
+
+                <!-- Source Maps -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-map"></i></div>
+                    <div class="badge">Intermediário · Exemplo 6</div>
+                    <h3>Source Maps & Debug</h3>
+                    <div class="card-desc">Debug diretamente no código SCSS original</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// vite.config.js
+export default {
+  css: {
+    preprocessorOptions: {
+      scss: {
+        sourceMap: true,
+        additionalData: `@use "@/styles/variables" as *;`
+      }
+    }
+  }
+}
+
+// package.json scripts
+"scripts": {
+  "sass:watch": "sass --watch --source-map scss/:css/",
+  "sass:build": "sass --style=compressed --source-map scss/:css/"
+}</pre>
+                    </div>
+                    <button class="demo-btn" id="sourceMapDemoBtn">Simular Source Map</button>
+                    <div id="sourceMapDemo" class="terminal"></div>
+                </div>
+            </div>
+
+            <!-- ==================== MÓDULO AVANÇADO ==================== -->
+            <h2 class="section-title" id="avancado">🚀 Módulo Avançado: Arquitetura, Tools & Futuro</h2>
+            <div class="section-subtitle">Técnicas profissionais para projetos escaláveis e de alto desempenho</div>
+            <div class="grid-cards">
+                <!-- Placeholders & @extend -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+                    <div class="badge">Avançado · Exemplo 1</div>
+                    <h3>Placeholders & @extend</h3>
+                    <div class="card-desc">Classes base que não geram CSS até serem estendidas</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// Placeholders (não aparecem no CSS final)
+%clearfix {
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+%shadow-base {
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s;
+  
+  &:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  }
+}
+
+%text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Usando placeholders
+.card {
+  @extend %shadow-base;
+  @extend %clearfix;
+}
+
+.title {
+  @extend %text-truncate;
+  max-width: 200px;
+}</pre>
+                    </div>
+                </div>
+
+                <!-- Arquitetura 7-1 -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-sitemap"></i></div>
+                    <div class="badge">Avançado · Exemplo 2</div>
+                    <h3>Arquitetura 7-1 + ITCSS</h3>
+                    <div class="card-desc">Organização profissional para projetos escaláveis</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>scss/
+├── abstracts/
+│   ├── _variables.scss    # Design tokens
+│   ├── _mixins.scss       # Mixins reutilizáveis
+│   ├── _functions.scss    # Funções customizadas
+│   └── _placeholders.scss # Placeholders
+├── base/
+│   ├── _reset.scss        # Reset CSS
+│   ├── _typography.scss   # Estilos tipográficos
+│   └── _animations.scss   # Animações globais
+├── components/
+│   ├── _button.scss       # Botões
+│   ├── _card.scss         # Cards
+│   ├── _modal.scss        # Modais
+│   └── _form.scss         # Formulários
+├── layout/
+│   ├── _header.scss       # Cabeçalho
+│   ├── _footer.scss       # Rodapé
+│   ├── _grid.scss         # Sistema de grid
+│   └── _sidebar.scss      # Barra lateral
+├── pages/
+│   ├── _home.scss         # Página inicial
+│   └── _about.scss        # Sobre
+├── themes/
+│   ├── _light.scss        # Tema claro
+│   └── _dark.scss         # Tema escuro
+└── main.scss              # Arquivo principal</pre>
+                    </div>
+                    <button class="demo-btn" id="architectureDemoBtn">Visualizar Estrutura</button>
+                    <div id="architectureDemo" class="terminal"></div>
+                </div>
+
+                <!-- Design Tokens W3C -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-palette"></i></div>
+                    <div class="badge">Avançado · Exemplo 3</div>
+                    <h3>Design Tokens (W3C Standard)</h3>
+                    <div class="card-desc">Tokens seguindo especificação W3C para multiplataforma</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// tokens.json (formato W3C)
+{
+  "color": {
+    "primary": {
+      "$value": "#7c3aed",
+      "$type": "color",
+      "$description": "Cor primária da marca"
+    },
+    "secondary": {
+      "$value": "#0ea5e9",
+      "$type": "color"
+    }
+  },
+  "spacing": {
+    "small": { "$value": "8px", "$type": "dimension" },
+    "medium": { "$value": "16px", "$type": "dimension" },
+    "large": { "$value": "24px", "$type": "dimension" }
+  },
+  "font": {
+    "body": { "$value": "Inter", "$type": "fontFamily" }
+  }
+}</pre>
+                    </div>
+                    <div id="tokensPreview" style="display: flex; gap: 1rem; margin-top: 0.5rem; flex-wrap: wrap;">
+                    </div>
+                </div>
+
+                <!-- CSS-in-JS com SCSS Runtime -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+                    <div class="badge">Avançado · Exemplo 4</div>
+                    <h3>CSS-in-JS com SCSS Runtime</h3>
+                    <div class="card-desc">Styled components com sintaxe SCSS em tempo real</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// Exemplo com styled-components
+import styled from 'styled-components';
+
+const Button = styled.button`
+  background: ${props => props.primary ? '#7c3aed' : '#fff'};
+  color: ${props => props.primary ? '#fff' : '#7c3aed'};
+  padding: 12px 24px;
+  border: 2px solid #7c3aed;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(124,58,237,0.3);
+  }
+`;</pre>
+                    </div>
+                    <button class="demo-btn" id="runtimeCssBtn">Renderizar Componente</button>
+                    <div id="runtimeCssDemo" style="margin-top:0.5rem;"></div>
+                </div>
+
+                <!-- IA Optimization -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <div class="badge">Avançado · Exemplo 5</div>
+                    <h3>IA Code Optimizer</h3>
+                    <div class="card-desc">Inteligência Artificial para otimizar seu SCSS</div>
+                    <textarea id="aiInput" rows="4"
+                        style="width:100%; padding:0.8rem; border-radius:8px; background:var(--gray-100); border:1px solid var(--gray-200); font-family:monospace; font-size:0.8rem;"
+                        placeholder="Cole seu SCSS aqui para otimização... Ex:&#10;.button {&#10;  background-color: #7c3aed;&#10;  color: white;&#10;  padding: 10px;&#10;  padding-left: 20px;&#10;  padding-right: 20px;&#10;}"></textarea>
+                    <button class="demo-btn" id="aiOptimizeBtn">🤖 Otimizar com IA</button>
+                    <div id="aiOutput" class="code-block" style="margin-top:0.5rem; max-height:150px; overflow-y:auto;">
+                    </div>
+                </div>
+
+                <!-- Build Otimizada -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-rocket"></i></div>
+                    <div class="badge">Avançado · Exemplo 6</div>
+                    <h3>Build Otimizada (esbuild + Sass)</h3>
+                    <div class="card-desc">Build ultra-rápida com otimização automática</div>
+                    <div class="code-block">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                        <pre>// build.js
+const esbuild = require('esbuild');
+const sass = require('sass');
+
+esbuild.build({
+  entryPoints: ['src/scss/main.scss'],
+  outfile: 'dist/css/style.min.css',
+  loader: { '.scss': 'css' },
+  minify: true,
+  sourcemap: true,
+  target: ['chrome90', 'firefox88', 'safari14']
+}).catch(() => process.exit(1));</pre>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="buildProgress" style="width:0%"></div>
+                    </div>
+                    <button class="demo-btn" id="buildBtn">Executar Build Otimizada</button>
+                    <div id="buildStats" class="terminal"></div>
+                </div>
+            </div>
+
+            <!-- Instalação Completa -->
+            <div class="card" style="margin-top:2rem;">
+                <h3><i class="fas fa-terminal"></i> Instalação Completa e Comandos Essenciais</h3>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">📋 Copiar</button>
+                    <pre># 1. Iniciar projeto Node.js
+mkdir meu-projeto-scss && cd meu-projeto-scss
+npm init -y
+
+# 2. Instalar Sass
+npm install sass --save-dev
+
+# 3. Instalar ferramentas adicionais
+npm install -D vite                # Build tool
+npm install -D sass-true           # Testes unitários
+npm install -D sassdoc             # Documentação
+
+# 4. Estrutura de pastas recomendada
+mkdir -p src/scss/{abstracts,base,components,layout,pages,themes}
+
+# 5. Comandos npm scripts (package.json)
+"scripts": {
+  "sass:watch": "sass --watch src/scss/main.scss dist/css/style.css",
+  "sass:build": "sass --style=compressed src/scss/main.scss dist/css/style.min.css",
+  "sass:doc": "sassdoc src/scss/ --dest docs/",
+  "sass:test": "sass test/test.scss",
+  "dev": "vite",
+  "build": "npm run sass:build && vite build"
+}
+
+# 6. Compilar com source maps
+sass --watch --source-map src/scss:dist/css
+
+# 7. Build para produção
+npm run build</pre>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://github.com/Alisson-aguiar" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/alisson-aguiars2k/" target="_blank"><i
+                        class="fab fa-linkedin"></i></a>
+            </div>
+            <p>© 2026 Alisson Aguiar — SCSS Moderno: Do Iniciante ao Avançado</p>
+            <p style="font-size:0.8rem;">30+ Exemplos Práticos | Design System | Arquitetura 7-1 | IA Optimization |
+                CSS-in-JS</p>
+        </div>
+    </footer>
+
+    <script src="js/index.js"></script>
+</body>
+
+</html>
